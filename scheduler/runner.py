@@ -1,173 +1,190 @@
 """
 scheduler/runner.py
 ══════════════════════════════════════════════════════════════════
-APScheduler-based job runner for scheduled CV searches.
+Multi-task scheduler runtime.
 
-The runner:
-  1. Loads the active task from DB
-  2. Scrapes each URL in the task
-  3. Deduplicates against jobs seen in previous runs
-  4. Scores + ranks with the ML scorer
-  5. Stores top-5 in the task's last_results
-  6. Sends Telegram notification
+One APScheduler `cron` job per ScheduledTask, identified by
+`f"task-{task.id}"`. Each job, when fired, re-loads its task from
+storage (so edits made in the UI take effect on the next tick) and
+runs the search → score → notify pipeline.
+
+Public API
+----------
+  schedule_task(task)        — register / replace job for one task
+  unschedule_task(task_id)   — remove job for one task
+  schedule_all_from_db()     — restore everything on app startup
+  run_now(task_id)           — fire one task immediately (background thread)
+  next_run_time(task_id)     — ISO timestamp of next fire, or None
 """
 
+from __future__ import annotations
 import logging
-import time
-from datetime import datetime, timezone
-from pathlib import Path
+import threading
+from typing import Optional
+
+from apscheduler.schedulers.background import BackgroundScheduler
+from apscheduler.triggers.cron import CronTrigger
+
+from scheduler.models import (
+    ScheduledTask, get_task, list_tasks, update_last_run,
+)
 
 log = logging.getLogger(__name__)
 
-_scheduler = None   # singleton APScheduler instance
+# Single global scheduler shared by the whole process.
+_SCHED: BackgroundScheduler | None = None
 
 
-def get_scheduler():
-    global _scheduler
-    if _scheduler is None:
-        from apscheduler.schedulers.background import BackgroundScheduler
-        from apscheduler.executors.pool import ThreadPoolExecutor
-        _scheduler = BackgroundScheduler(
-            executors={"default": ThreadPoolExecutor(2)},
-            job_defaults={"misfire_grace_time": 3600},
-        )
-        _scheduler.start()
+def get_scheduler() -> BackgroundScheduler:
+    global _SCHED
+    if _SCHED is None:
+        _SCHED = BackgroundScheduler(timezone="UTC")
+        _SCHED.start()
         log.info("[Scheduler] APScheduler started")
-    return _scheduler
+    return _SCHED
 
 
-def _run_search():
-    """Execute one scheduled search cycle."""
-    from scheduler.models import load_task, update_last_run
-    from scheduler.telegram import send_jobs_sync
+def _job_id(task_id: str) -> str:
+    return f"task-{task_id}"
 
-    task = load_task()
+
+# ─── The actual work ───────────────────────────────────────────────────────
+def _run_task(task_id: str) -> None:
+    """Top-level callable that APScheduler invokes for each tick."""
+    task = get_task(task_id)
     if not task or not task.enabled:
-        log.info("[Scheduler] No active task or task disabled — skipping")
+        log.info(f"[Runner] Task {task_id} not found or disabled — skipping")
         return
 
-    log.info(f"[Scheduler] Running search for {len(task.urls)} URL(s)")
-    cv_data = task.cv_data
+    log.info(f"[Runner] ▶ task={task.id} ({task.name or 'unnamed'}) "
+             f"urls={len(task.urls)} filter={task.location_filter}")
 
-    all_jobs = []
+    from scrapers.registry import get_scraper
 
-    # ── Scrape each URL ───────────────────────────────────────────────────────
+    all_jobs: list[dict] = []
     for url in task.urls:
         try:
-            from scrapers.registry import get_scraper
             scraper = get_scraper(url)
             if not scraper:
-                log.warning(f"[Scheduler] No scraper for {url}")
+                log.warning(f"[Runner] No scraper for {url}")
                 continue
-            jobs = scraper.fetch_jobs(url)
-            log.info(f"[Scheduler] {url} → {len(jobs)} jobs")
+            jobs = scraper.fetch_jobs(
+                url, location_filter=task.location_filter or None,
+            )
+            log.info(f"[Runner] {url} → {len(jobs)} jobs (after location filter)")
             for j in jobs:
                 j["_source_url"] = url
             all_jobs.extend(jobs)
         except Exception as e:
-            log.error(f"[Scheduler] Scrape error for {url}: {e}")
+            log.error(f"[Runner] Scrape error for {url}: {e}")
 
     if not all_jobs:
-        log.info("[Scheduler] No jobs found this run")
+        log.info("[Runner] No jobs found this run")
         _notify(task, [], "CV Match")
-        update_last_run([])
+        update_last_run(task.id, [])
         return
 
-    # ── Deduplicate against previous results ──────────────────────────────────
+    # Deduplicate against previous results
     prev_urls = {j.get("url", "") for j in (task.last_results or [])}
-    # Filter to only NEW jobs (not seen before)
-    new_jobs = [j for j in all_jobs if j.get("url", "") not in prev_urls]
-    log.info(f"[Scheduler] {len(new_jobs)} new jobs (of {len(all_jobs)} total)")
+    new_jobs  = [j for j in all_jobs if j.get("url", "") not in prev_urls]
+    log.info(f"[Runner] {len(new_jobs)} new jobs (of {len(all_jobs)} total)")
 
-    # ── Score and rank ────────────────────────────────────────────────────────
+    # Score and rank
     try:
         from backend.matcher import match_jobs
-        ranked = match_jobs(cv_data, new_jobs)
+        ranked = match_jobs(task.cv_data, new_jobs)
     except Exception as e:
-        log.error(f"[Scheduler] Scoring error: {e}")
-        # Fallback: return unscored
+        log.error(f"[Runner] Scoring error: {e}")
         ranked = [{"score": 0, **j} for j in new_jobs]
 
     top5 = ranked[:5]
-
-    # ── Persist + notify ──────────────────────────────────────────────────────
-    update_last_run(top5)
-    _notify(task, top5, "CV Match Scheduler")
-    log.info(f"[Scheduler] Done. Top {len(top5)} sent.")
+    update_last_run(task.id, top5)
+    _notify(task, top5, f"CV Match · {task.name or task.id}")
+    log.info(f"[Runner] ✓ Done. Top {len(top5)} sent.")
 
 
-def _notify(task, jobs, label):
-    if task.telegram_token and task.telegram_chat_id:
-        ok, msg = __import__("scheduler.telegram", fromlist=["send_jobs_sync"]).send_jobs_sync(
-            task.telegram_token, task.telegram_chat_id, jobs, label
+def _notify(task: ScheduledTask, jobs: list, label: str) -> None:
+    if not (task.telegram_token and task.telegram_chat_id):
+        log.info("[Runner] No Telegram config — skipping notification")
+        return
+    try:
+        # Lazy import — telegram module may be absent in test env
+        from scheduler.telegram import send_jobs_sync
+        ok, msg = send_jobs_sync(
+            task.telegram_token, task.telegram_chat_id, jobs, label,
         )
-        log.info(f"[Scheduler] Telegram: {msg}")
-    else:
-        log.info("[Scheduler] No Telegram config — skipping notification")
+        log.info(f"[Runner] Telegram: {msg}")
+    except Exception as e:
+        log.error(f"[Runner] Telegram error: {e}")
 
 
-# ── Public API ────────────────────────────────────────────────────────────────
-
-def schedule_task(task):
+# ─── Public API ────────────────────────────────────────────────────────────
+def schedule_task(task: ScheduledTask) -> None:
     """Register or replace the APScheduler job for the given task."""
-    from apscheduler.triggers.cron import CronTrigger
-
     sched = get_scheduler()
+    job_id = _job_id(task.id)
 
-    # Remove any existing job
-    if sched.get_job("cv_search"):
-        sched.remove_job("cv_search")
+    if sched.get_job(job_id):
+        sched.remove_job(job_id)
 
     if not task.enabled:
-        log.info("[Scheduler] Task disabled — job not scheduled")
+        log.info(f"[Scheduler] Task {task.id} disabled — job not scheduled")
         return
 
-    # Parse weekdays: "mon-fri" → cron day_of_week
-    dow = task.cron_weekdays or "mon-fri"
-
     trigger = CronTrigger(
-        hour       = task.cron_hour,
-        minute     = task.cron_minute,
-        day_of_week= dow,
-        timezone   = "UTC",
+        hour        = task.cron_hour,
+        minute      = task.cron_minute,
+        day_of_week = task.cron_weekdays or "mon-fri",
+        timezone    = "UTC",
     )
-
     sched.add_job(
-        _run_search,
-        trigger = trigger,
-        id      = "cv_search",
-        name    = "CV Search",
+        _run_task,
+        trigger          = trigger,
+        id               = job_id,
+        name             = task.name or task.id,
+        args             = [task.id],
         replace_existing = True,
+        misfire_grace_time = 300,
     )
     log.info(
-        f"[Scheduler] Job scheduled: {dow} at {task.cron_hour:02d}:{task.cron_minute:02d} UTC"
+        f"[Scheduler] Job {job_id} scheduled: "
+        f"{task.cron_weekdays} at {task.cron_hour:02d}:{task.cron_minute:02d} UTC"
     )
 
 
-def unschedule_task():
+def unschedule_task(task_id: str) -> None:
     sched = get_scheduler()
-    if sched.get_job("cv_search"):
-        sched.remove_job("cv_search")
-        log.info("[Scheduler] Job removed")
+    job_id = _job_id(task_id)
+    if sched.get_job(job_id):
+        sched.remove_job(job_id)
+        log.info(f"[Scheduler] Job {job_id} removed")
 
 
-def run_now():
-    """Trigger a manual run immediately (for testing)."""
-    _run_search()
+def schedule_all_from_db() -> int:
+    """Restore every enabled task on app startup. Returns count scheduled."""
+    n = 0
+    for task in list_tasks():
+        if task.enabled:
+            try:
+                schedule_task(task)
+                n += 1
+            except Exception as e:
+                log.error(f"[Scheduler] Failed to restore {task.id}: {e}")
+    log.info(f"[Scheduler] Restored {n} task(s) from DB")
+    return n
 
 
-def next_run_time() -> str | None:
+def run_now(task_id: str) -> bool:
+    """Trigger a manual run immediately in a background thread."""
+    if not get_task(task_id):
+        return False
+    threading.Thread(target=_run_task, args=(task_id,), daemon=True).start()
+    return True
+
+
+def next_run_time(task_id: str) -> Optional[str]:
     sched = get_scheduler()
-    job = sched.get_job("cv_search")
+    job = sched.get_job(_job_id(task_id))
     if job and job.next_run_time:
         return job.next_run_time.isoformat()
     return None
-
-
-def restore_from_db():
-    """Called on app startup to restore any persisted task."""
-    from scheduler.models import load_task
-    task = load_task()
-    if task and task.enabled:
-        schedule_task(task)
-        log.info("[Scheduler] Restored task from DB")

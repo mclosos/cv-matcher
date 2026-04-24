@@ -3,120 +3,117 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Scheduled Search · CV Matcher</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/css/style.css"/>
+  <title>CV Matcher · Scheduled Searches</title>
   <link rel="stylesheet" href="/static/css/scheduled.css"/>
 </head>
 <body>
+  <header class="topbar">
+    <a href="/" class="brand">CV Matcher</a>
+    <nav class="nav">
+      <a href="/">Match</a>
+      <a href="/scheduler/" class="active">Schedules</a>
+      <a href="/ml/playground">ML</a>
+    </nav>
+  </header>
 
-<header>
-  <div class="logo">
-    <a href="/" style="text-decoration:none;display:flex;align-items:center;gap:.45rem">
-      <span class="logo-mark">◈</span>
-      <span class="logo-text">CV<strong>Match</strong></span>
-    </a>
-  </div>
-  <div class="header-tag">scheduled search</div>
-  <a href="/ml/playground" class="ml-link">⬡ ML</a>
-</header>
+  <main class="container">
 
-<div class="sched-wrap">
-
-  <!-- ── EXISTING TASK VIEW ──────────────────────────────── -->
-  <div id="existing-task" class="hidden">
-    <div class="task-header">
-      <div>
-        <div class="task-title">Active Search Task</div>
-        <div class="task-subtitle" id="task-subtitle"></div>
+    <!-- ═══════════════ Task list view ═══════════════════════════════ -->
+    <section id="view-list">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Scheduled Searches</h1>
+          <p class="page-sub" id="page-sub">Up to 10 independent tasks.</p>
+        </div>
+        <button class="btn-primary" id="btn-new-task">+ New schedule</button>
       </div>
-      <div class="task-actions">
-        <button class="btn-ghost" id="btn-edit-task">Edit</button>
-        <button class="btn-danger" id="btn-delete-task">Delete task</button>
+
+      <div id="task-grid" class="task-grid"></div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-emoji">📭</div>
+        <p>No scheduled tasks yet. Create one to start matching jobs automatically.</p>
+        <button class="btn-primary" id="btn-empty-create">+ Create first task</button>
       </div>
-    </div>
+    </section>
 
-    <div class="task-meta-row">
-      <div class="meta-chip" id="meta-schedule"></div>
-      <div class="meta-chip" id="meta-tg"></div>
-      <div class="meta-chip" id="meta-next"></div>
-      <button class="btn-run-now" id="btn-run-now">▶ Run now</button>
-    </div>
-
-    <!-- Last results -->
-    <div class="section-label">Last results
-      <span class="last-run-time" id="last-run-time"></span>
-    </div>
-    <div id="last-results-list" class="results-grid">
-      <div class="empty-state" id="results-empty">Nothing found yet — waiting for first run</div>
-    </div>
-  </div>
-
-  <!-- ── WIZARD ──────────────────────────────────────────── -->
-  <div id="wizard" class="hidden">
-
-    <!-- Step indicators -->
-    <div class="steps-nav">
-      <div class="step-dot active" data-step="1">
-        <span class="step-num">1</span>
-        <span class="step-label">Configure</span>
+    <!-- ═══════════════ Wizard (create/edit) ═════════════════════════ -->
+    <section id="view-wizard" class="hidden">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title" id="wizard-title">New scheduled search</h1>
+          <p class="page-sub">All times in UTC. Filters apply per task.</p>
+        </div>
+        <button class="btn-secondary" id="btn-wizard-cancel">← Back</button>
       </div>
-      <div class="step-line"></div>
-      <div class="step-dot" data-step="2">
-        <span class="step-num">2</span>
-        <span class="step-label">Preview</span>
-      </div>
-      <div class="step-line"></div>
-      <div class="step-dot" data-step="3">
-        <span class="step-num">3</span>
-        <span class="step-label">Telegram</span>
-      </div>
-    </div>
 
-    <!-- STEP 1 ─────────────────────────────────────────── -->
-    <div class="step-panel" id="step-1">
-      <div class="step-title">Configure Search</div>
+      <div class="card">
+        <div class="card-body">
 
-      <div class="form-cols">
-        <div class="form-col">
+          <!-- Name -->
+          <div class="field-group">
+            <label class="field-label">Task name (optional)</label>
+            <input type="text" id="f-name" class="text-input"
+                   placeholder="e.g. SDET DACH" maxlength="60"/>
+          </div>
 
-          <!-- Resume -->
+          <!-- CV upload -->
           <div class="field-group">
             <label class="field-label">Resume (PDF) *</label>
-            <div class="drop-zone" id="s1-drop">
-              <input type="file" id="s1-file" accept=".pdf" hidden/>
+            <div class="drop-zone" id="drop-zone">
+              <input type="file" id="f-file" accept=".pdf" hidden/>
               <div class="drop-inner">
-                <div class="drop-icon" id="s1-icon">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
-                    <polyline points="14 2 14 8 20 8"/>
-                    <line x1="12" y1="18" x2="12" y2="12"/>
-                    <polyline points="9 15 12 12 15 15"/>
-                  </svg>
-                </div>
-                <span id="s1-drop-text">Drop PDF or click</span>
+                <span id="drop-text">Drop PDF or click to browse</span>
               </div>
             </div>
-            <div class="field-hint" id="s1-cv-status"></div>
+            <div class="field-hint" id="f-cv-status"></div>
+          </div>
+
+          <!-- URLs -->
+          <div class="field-group">
+            <label class="field-label">Job-board URLs *</label>
+            <div id="url-list"></div>
+            <div class="url-add-row">
+              <input type="url" id="url-input" class="text-input"
+                     placeholder="https://job-boards.eu.greenhouse.io/moia"/>
+              <button class="btn-add" id="btn-add-url">+ Add</button>
+            </div>
+            <div class="field-hint">
+              Supported: amazon.jobs · jobs.apple.com · welcometothejungle.com ·
+              <strong>any greenhouse.io board</strong>
+            </div>
+          </div>
+
+          <!-- Location filter -->
+          <div class="field-group">
+            <label class="field-label">
+              Location filter (optional)
+              <span class="hint-inline">— countries or regions; leave empty for "any"</span>
+            </label>
+            <div class="loc-picker">
+              <div id="loc-chips" class="chips"></div>
+              <input type="text" id="loc-input" class="text-input"
+                     placeholder="Type to search: DACH, Germany, EMEA…"
+                     autocomplete="off"/>
+              <div id="loc-suggest" class="loc-suggest hidden"></div>
+            </div>
           </div>
 
           <!-- Schedule -->
           <div class="field-group">
             <label class="field-label">Schedule (UTC)</label>
             <div class="schedule-row">
-              <select class="sel-input" id="s1-weekdays">
+              <select class="sel-input" id="f-weekdays">
                 <option value="mon-fri">Mon – Fri</option>
                 <option value="mon-sun">Every day</option>
                 <option value="mon,wed,fri">Mon, Wed, Fri</option>
-                <option value="mon">Monday only</option>
+                <option value="mon">Mon only</option>
+                <option value="sat,sun">Weekends</option>
               </select>
               <span class="at-label">at</span>
-              <select class="sel-input sel-narrow" id="s1-hour">
-                <!-- filled by JS -->
-              </select>
+              <select class="sel-input sel-narrow" id="f-hour"></select>
               <span class="at-label">:</span>
-              <select class="sel-input sel-narrow" id="s1-minute">
+              <select class="sel-input sel-narrow" id="f-minute">
                 <option value="0">00</option>
                 <option value="15">15</option>
                 <option value="30">30</option>
@@ -126,100 +123,33 @@
             </div>
           </div>
 
-        </div>
-
-        <div class="form-col">
-          <!-- URLs -->
+          <!-- Telegram (optional) -->
           <div class="field-group">
-            <label class="field-label">Jobs URLs *</label>
-            <div id="url-list"></div>
-            <button class="btn-add-url" id="btn-add-url">+ Add URL</button>
-            <div class="field-hint">Each URL will be scraped on every run</div>
+            <label class="field-label">
+              Telegram (optional)
+              <span class="hint-inline">— receive top matches in chat</span>
+            </label>
+            <div class="grid-2">
+              <input type="text" id="f-tg-token" class="text-input"
+                     placeholder="Bot token (1234:abcd…)"/>
+              <input type="text" id="f-tg-chat" class="text-input"
+                     placeholder="Chat ID"/>
+            </div>
+          </div>
+
+          <!-- Errors -->
+          <div id="wizard-error" class="error-box hidden"></div>
+
+          <!-- Actions -->
+          <div class="actions">
+            <button class="btn-primary" id="btn-save">Save schedule</button>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="step-footer">
-        <div class="step-error hidden" id="s1-error"></div>
-        <button class="btn-primary" id="s1-next" disabled>Next: Preview →</button>
-      </div>
-    </div>
+  </main>
 
-    <!-- STEP 2 ─────────────────────────────────────────── -->
-    <div class="step-panel hidden" id="step-2">
-      <div class="step-title">Preview & Train
-        <span class="step-subtitle">Fetching sample results to warm up the model…</span>
-      </div>
-
-      <div id="s2-loading" class="preview-loading">
-        <div class="spinner-ring"></div>
-        <div id="s2-loading-text">Validating URLs and fetching jobs…</div>
-      </div>
-
-      <div id="s2-results" class="hidden"></div>
-
-      <div class="step-footer">
-        <button class="btn-ghost" id="s2-back">← Back</button>
-        <button class="btn-primary" id="s2-next">Next: Telegram →</button>
-      </div>
-    </div>
-
-    <!-- STEP 3 ─────────────────────────────────────────── -->
-    <div class="step-panel hidden" id="step-3">
-      <div class="step-title">Telegram Notifications
-        <span class="step-subtitle">Optional — skip if you don't need notifications</span>
-      </div>
-
-      <div class="tg-instructions">
-        <div class="instruction-step">
-          <div class="instr-num">1</div>
-          <div>Open Telegram, search <strong>@BotFather</strong>, send <code>/newbot</code>, follow prompts → copy the <strong>API token</strong></div>
-        </div>
-        <div class="instruction-step">
-          <div class="instr-num">2</div>
-          <div>Start a chat with your new bot or add it to a group. Send any message to it.</div>
-        </div>
-        <div class="instruction-step">
-          <div class="instr-num">3</div>
-          <div>Open <a href="https://api.telegram.org/bot<YOUR_TOKEN>/getUpdates" target="_blank">api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</a> — find <code>chat.id</code> in the response</div>
-        </div>
-      </div>
-
-      <div class="form-cols">
-        <div class="field-group">
-          <label class="field-label">Bot Token</label>
-          <input type="text" id="s3-token" class="text-input" placeholder="123456789:ABCdef…" autocomplete="off"/>
-        </div>
-        <div class="field-group">
-          <label class="field-label">Chat ID</label>
-          <input type="text" id="s3-chat" class="text-input" placeholder="-100123456789 or @channelname"/>
-          <div class="field-hint" id="s3-status"></div>
-        </div>
-      </div>
-
-      <button class="btn-ghost" id="s3-validate" style="margin-bottom:1rem">Validate connection</button>
-
-      <div class="step-footer">
-        <button class="btn-ghost" id="s3-back">← Back</button>
-        <button class="btn-ghost" id="s3-skip">Skip (no notifications)</button>
-        <button class="btn-primary" id="s3-finish">✓ Create task</button>
-      </div>
-    </div>
-
-  </div><!-- /wizard -->
-
-  <!-- ── NO TASK (initial state) ──────────────────────── -->
-  <div id="no-task">
-    <div class="no-task-hero">
-      <div class="hero-icon">🔍</div>
-      <h2>No scheduled search yet</h2>
-      <p>Set up automatic job scanning with Telegram notifications.</p>
-      <button class="btn-primary btn-wide" id="btn-create-task">Create search task</button>
-    </div>
-  </div>
-
-</div><!-- /sched-wrap -->
-
-<script src="/static/js/scheduled.js"></script>
+  <script src="/static/js/scheduled.js"></script>
 </body>
 </html>

@@ -1,0 +1,393 @@
+{
+  "jobs": [
+    {
+      "title": "Big Data Engineer III",
+      "url": "https://www.amazon.jobs/en/jobs/10393922",
+      "company": "Amazon",
+      "location": "IN, TN, Chennai",
+      "description": "Amazon\u2019s Profit Intelligence is seeking a talented Big Data Engineer to join the Profit Intelligence team. We develop software solutions that are revolutionizing Amazon business intelligence through advanced algorithms running on big data technologies. The ideal candidate thrives in a fast-paced environment and relishes working with petabytes of extremely complex and dynamic data. In this role you will be part of a team of high caliber data and software engineers to build data pipelines using big data technologies such as Apache Spark, Hive/Hadoop, and distributed query engines. You should be passionate about working with big data and have the aptitude to incorporate new technologies and evaluate them critically. You must possess excellent business and communication skills and be able to work with business owners to analyze requirements and build solutions. You are a self-starter, has a proven track record of dealing with ambiguity and working in a fast-paced, highly dynamic environment. Working experience of any one of the programming languages such as Java, C#, Scala, etc. is a big plus.<br/><br/>Key job responsibilities<br/>Interface with PMs, business customers, and software developers to understand requirements and implement solutions<br/>Collaborate with both Retail Finance and central FP&A teams to understand the interdependence and deliverables<br/>Design, develop, and operate highly-scalable, high-performance, low-cost, and accurate data pipelines in distributed data processing platforms with AWS technologies<br/>Recognize and adopt best practices in data processing, reporting, and analysis: data integrity, test design, analysis, validation, and documentation<br/>Keep up to date with big data technologies, evaluate and make decisions around the use of new or existing software products to design the data architecture<br/><br/>About the team<br/>Profit intelligence systems measures, predicts true profit(/loss) for each item as a result of a specific shipment to an Amazon customer. Profit Intelligence is all about providing intelligent ways for Amazon to understand profitability across retail business. What are the hidden factors driving the growth or profitability across millions of shipments each day?<br/><br/>We compute the profitability of each and every shipment that gets shipped out of Amazon. Guess what, we predict the profitability of future possible shipments too. We are a team of agile, can-do engineers, who believe that not only are moon shots possible but that they can be done before lunch. All it takes is finding new ideas that challenge our preconceived notions of how things should be done. Process and procedure matter less than ideas and the practical work of getting stuff done. This is a place for exploring the new and taking risks.<br/><br/>We push the envelope in using cloud services in AWS as well as the latest in distributed systems, forecasting algorithms, and data mining. - 5+ years of data engineering experience<br/>-",
+      "score": 92.3,
+      "confidence": 73.2,
+      "source": "ml",
+      "score_breakdown": {
+        "Dense Similarity": 37.9,
+        "Lexical": 17.3,
+        "Keyword Coverage": 45.2,
+        "Structured": 50.1,
+        "Experience": 100.0
+      },
+      "matched_keywords": [
+        "systems"
+      ],
+      "missing_keywords": [
+        "aws",
+        "apache",
+        "spark",
+        "java",
+        "scala",
+        "intelligence",
+        "technologies",
+        "profitability",
+        "profit",
+        "distributed"
+      ],
+      "raw_features": [
+        0.4089967608451843,
+        0.4759065806865692,
+        0.260765939950943,
+        0.3722127676010132,
+        0.07760971722134122,
+        0.3606356968215159,
+        0.08076009501187649,
+        0.0125,
+        0.005291005291005291,
+        0.9947089947089947,
+        0.75,
+        0.5,
+        0.6,
+        1.0,
+        0.058823529411764705,
+        0.3,
+        0.8,
+        0.25
+      ],
+      "mode": "ml_hybrid",
+      "experience": {
+        "cv_years": 14.8,
+        "required_min": 5,
+        "required_max": 0,
+        "match_label": "match"
+      },
+      "_geo": {
+        "job_country": "germany",
+        "job_city": null,
+        "remote": false,
+        "cv_country": "germany",
+        "cv_city": "berlin",
+        "geo_match": "country"
+      },
+      "geo_info": {
+        "job_country": "germany",
+        "job_city": null,
+        "remote": false,
+        "cv_country": "germany",
+        "cv_city": "berlin",
+        "geo_match": "country"
+      }
+    },
+    {
+      "title": "Software Development Engineer, Alexa Kids Experience",
+      "url": "https://www.amazon.jobs/en/jobs/3203829",
+      "company": "Amazon",
+      "location": "IN, TS, Hyderabad",
+      "description": "Alexa is the pathbreaking intelligent agent that has changed customers\u2019 lives and made voice driven experiences a reality today. If you are passionate about innovating in the space of generative AI and are a highly-motivated, talented software engineer who wants to bring gen-AI into the lives of our youngest customers, then come join the Alexa Kids Experience team. To realize our vision of making Alexa a fun, supportive, and educational companion for kids, engineers on our team must innovate to build unique Alexa features from ground-up and solve a range of machine learning challenges across the Alexa architecture. We leverage generative AI, distributed systems, knowledge graph, and much more, to build solutions that scale to millions of devices and customers across the globe.<br/><br/>If you are holding out for an opportunity to:<br/><br/>- Learn and work with gen-AI technology<br/>- Make a huge impact as an individual<br/>- Create applications at a massive scale used by millions of people<br/>- Work with machine learning systems to deliver real experiences, not just research<br/>- Be part of a team of smart and passionate professionals who will challenge you to grow every day<br/><br/>And you constantly look for opportunities to\u2026<br/>- Innovate, simplify and increase efficiencies<br/>- Use data to make decisions and validate assumptions<br/>- Automate processes otherwise performed by humans<br/>- Learn from others and help grow those around you<br/><br/>...then we would love to chat!<br/>In 2026, we are building new products and features from ground up with generative AI and we are looking for strong, bias for action engineering leaders who are not afraid of taking bold bets and trying new things to improve customer experience for Alexa.<br/><br/>As part of a new team, you will be iterating on new features and products to help drive innovation and expansion. You will work on cross-functional and cross-domain opportunities. You will be instrumental in setting the team culture, quality bar, engineering best practices, and norms. Mentoring and growing the team around you will be one of the primary ways you measure your own success. You will have the opportunity to contribute and develop deep expertise in the areas of generative AI, distributed systems, machine learning, conversational technologies.<br/><br/>This role is exciting for engineers who love to apply startup mindset to their day-to-day, enjoy working cross-functionally to master both business and technology knowledge, and are passionate about building engineering best practices. If you are looking for opportunity to learn, grow and lead, this is the position for you. - 3+ years of non-internship professional software development experience<br/>- 2+ years of non-internship design or architecture (design patterns, reliability and scaling) of new and existing systems experience<br/>- Experience programming with at least one software programming language - 3+ years of full software developme",
+      "score": 89.2,
+      "confidence": 66.7,
+      "source": "ml",
+      "score_breakdown": {
+        "Dense Similarity": 33.1,
+        "Lexical": 16.1,
+        "Keyword Coverage": 45.5,
+        "Structured": 52.6,
+        "Experience": 100.0
+      },
+      "matched_keywords": [
+        "ai",
+        "systems",
+        "voice"
+      ],
+      "missing_keywords": [
+        "alexa",
+        "generative",
+        "customers",
+        "features",
+        "innovate",
+        "architecture",
+        "distributed",
+        "millions",
+        "technology",
+        "internship"
+      ],
+      "raw_features": [
+        0.354672372341156,
+        0.31165337562561035,
+        0.2731078267097473,
+        0.38459378480911255,
+        0.07526997822161634,
+        0.3277777777777778,
+        0.07875894988066826,
+        0.025,
+        0.010810810810810811,
+        0.9891891891891892,
+        0.75,
+        0.5,
+        0.6,
+        1.0,
+        0.125,
+        0.3,
+        0.8,
+        0.3333333333333333
+      ],
+      "mode": "ml_hybrid",
+      "experience": {
+        "cv_years": 14.8,
+        "required_min": 2,
+        "required_max": 0,
+        "match_label": "match"
+      },
+      "_geo": {
+        "job_country": "germany",
+        "job_city": null,
+        "remote": false,
+        "cv_country": "germany",
+        "cv_city": "berlin",
+        "geo_match": "country"
+      },
+      "geo_info": {
+        "job_country": "germany",
+        "job_city": null,
+        "remote": false,
+        "cv_country": "germany",
+        "cv_city": "berlin",
+        "geo_match": "country"
+      }
+    },
+    {
+      "title": "Software Development Engineer, Alexa Kids Experience",
+      "url": "https://www.amazon.jobs/en/jobs/3203830",
+      "company": "Amazon",
+      "location": "IN, TS, Hyderabad",
+      "description": "Alexa is the pathbreaking intelligent agent that has changed customers\u2019 lives and made voice driven experiences a reality today. If you are passionate about innovating in the space of generative AI and are a highly-motivated, talented software engineer who wants to bring gen-AI into the lives of our youngest customers, then come join the Alexa Kids Experience team. To realize our vision of making Alexa a fun, supportive, and educational companion for kids, engineers on our team must innovate to build unique Alexa features from ground-up and solve a range of machine learning challenges across the Alexa architecture. We leverage generative AI, distributed systems, knowledge graph, and much more, to build solutions that scale to millions of devices and customers across the globe.<br/><br/>If you are holding out for an opportunity to:<br/><br/>- Learn and work with gen-AI technology<br/>- Make a huge impact as an individual<br/>- Create applications at a massive scale used by millions of people<br/>- Work with machine learning systems to deliver real experiences, not just research<br/>- Be part of a team of smart and passionate professionals who will challenge you to grow every day<br/><br/>And you constantly look for opportunities to\u2026<br/>- Innovate, simplify and increase efficiencies<br/>- Use data to make decisions and validate assumptions<br/>- Automate processes otherwise performed by humans<br/>- Learn from others and help grow those around you<br/><br/>...then we would love to chat!<br/>In 2026, we are building new products and features from ground up with generative AI and we are looking for strong, bias for action engineering leaders who are not afraid of taking bold bets and trying new things to improve customer experience for Alexa.<br/><br/>As part of a growing team, you will be iterating on new features and products to help drive innovation and expansion. You will work on cross-functional and cross-domain opportunities. You will be instrumental in setting the team culture, quality bar, engineering best practices, and norms. Mentoring and growing the team around you will be one of the primary ways you measure your own success. You will have the opportunity to contribute and develop deep expertise in the areas of generative AI, distributed systems, machine learning, conversational technologies.<br/><br/>This role is exciting for engineers who love to apply startup mindset to their day-to-day, enjoy working cross-functionally to master both business and technology knowledge, and are passionate about building engineering best practices. If you are looking for opportunity to learn, grow and lead, this is the position for you. - 3+ years of non-internship professional software development experience<br/>- 2+ years of non-internship design or architecture (design patterns, reliability and scaling) of new and existing systems experience<br/>- Experience programming with at least one software programming language - 3+ years of full software devel",
+      "score": 89.2,
+      "confidence": 66.7,
+      "source": "ml",
+      "score_breakdown": {
+        "Dense Similarity": 33.1,
+        "Lexical": 16.1,
+        "Keyword Coverage": 45.5,
+        "Structured": 52.6,
+        "Experience": 100.0
+      },
+      "matched_keywords": [
+        "ai",
+        "systems",
+        "voice"
+      ],
+      "missing_keywords": [
+        "alexa",
+        "generative",
+        "customers",
+        "features",
+        "innovate",
+        "architecture",
+        "distributed",
+        "millions",
+        "technology",
+        "internship"
+      ],
+      "raw_features": [
+        0.354672372341156,
+        0.31165337562561035,
+        0.2731078267097473,
+        0.38459378480911255,
+        0.07513719964931138,
+        0.3277777777777778,
+        0.07875894988066826,
+        0.025,
+        0.010810810810810811,
+        0.9891891891891892,
+        0.75,
+        0.5,
+        0.6,
+        1.0,
+        0.125,
+        0.3,
+        0.8,
+        0.3333333333333333
+      ],
+      "mode": "ml_hybrid",
+      "experience": {
+        "cv_years": 14.8,
+        "required_min": 2,
+        "required_max": 0,
+        "match_label": "match"
+      },
+      "_geo": {
+        "job_country": "germany",
+        "job_city": null,
+        "remote": false,
+        "cv_country": "germany",
+        "cv_city": "berlin",
+        "geo_match": "country"
+      },
+      "geo_info": {
+        "job_country": "germany",
+        "job_city": null,
+        "remote": false,
+        "cv_country": "germany",
+        "cv_city": "berlin",
+        "geo_match": "country"
+      }
+    },
+    {
+      "title": "Software Development Manager, Alexa Kids Experience",
+      "url": "https://www.amazon.jobs/en/jobs/3203833",
+      "company": "Amazon",
+      "location": "IN, TS, Hyderabad",
+      "description": "Alexa is the pathbreaking intelligent agent that has changed customers\u2019 lives and made voice driven experiences a reality today. If you are passionate about innovating in the space of generative AI and are a highly-motivated, talented software engineering manager who wants to setup a brand new team, then come join the Alexa Kids Experience team. <br/><br/>If you are holding out for an opportunity to:<br/>- Build a brand new team ground up<br/>- Build gen-AI technology including building and integrating with large language models (LLMs)<br/>- Create solutions at a massive scale used by millions of people<br/>...then we would love to chat!<br/><br/>In 2026, we are building new products and features from ground up with generative AI and we are looking for strong, bias for action engineering leaders who are not afraid of taking bold bets and trying new things to improve customer experience for Alexa.<br/><br/>This role is exciting for leaders who love to apply startup mindset to their day-to-day, enjoy working cross-functionally to master both business and technology knowledge, and are passionate about building engineering best practices. If you are looking for opportunity to learn, grow and lead, this is the position for you.<br/><br/>Key job responsibilities<br/>1. Be responsible for the end to end ownership of a technology team, including setting the technical vision for developing our systems to serve Alexa's needs.<br/>2. Build and manage great software engineers that are responsible for developing and maintaining software.<br/>3. Be an advocate of engineering and operational excellence.<br/>4. Establish a consistent, project management framework and excellent development processes to deliver high quality software, in rapid iterations.<br/>5. Show strong business and technical judgment that will accelerate time to market of releases, while incrementally moving our services towards the long term vision.<br/>6. Be responsible for mentoring and developing engineers.<br/>7. Represent the technical organization and evangelize the work to senior leadership.<br/>8. Raise the bar on technical excellence, show thought leadership, and communicate well to different audiences. - 3+ years of engineering team management experience<br/>- 7+ years of working directly within engineering teams experience<br/>- 3+ years of designing or architecting (design patterns, reliability and scaling) of new and existing systems experience<br/>- Knowledge of engineering practices and patterns for the full software/hardware/networks development life cycle, including coding standards, code reviews, source control management, build processes, testing, certification, and livesite operations<br/>- Experience partnering with product or program management teams - Experience in communicating with users, other technical teams, and senior leadership to collect requirements, describe software product features, technical designs, and product strategy<br/>- Experience in recruiting, hiri",
+      "score": 76.1,
+      "confidence": 39.0,
+      "source": "ml",
+      "score_breakdown": {
+        "Dense Similarity": 33.0,
+        "Lexical": 19.1,
+        "Keyword Coverage": 45.8,
+        "Structured": 47.2,
+        "Experience": 100.0
+      },
+      "matched_keywords": [
+        "senior",
+        "ai",
+        "systems",
+        "voice"
+      ],
+      "missing_keywords": [
+        "management",
+        "alexa",
+        "technology",
+        "responsible",
+        "leadership",
+        "generative",
+        "features",
+        "excellence",
+        "manager",
+        "brand"
+      ],
+      "raw_features": [
+        0.33737826347351074,
+        0.31031492352485657,
+        0.28374409675598145,
+        0.38961392641067505,
+        0.09185691572749244,
+        0.3639751552795031,
+        0.11764705882352941,
+        0.0375,
+        0.015789473684210527,
+        0.9842105263157894,
+        0.75,
+        0.5,
+        0.6,
+        1.0,
+        0.13333333333333333,
+        0.3,
+        0.8,
+        0.0
+      ],
+      "mode": "ml_hybrid",
+      "experience": {
+        "cv_years": 14.8,
+        "required_min": 3,
+        "required_max": 0,
+        "match_label": "match"
+      },
+      "_geo": {
+        "job_country": "germany",
+        "job_city": null,
+        "remote": false,
+        "cv_country": "germany",
+        "cv_city": "berlin",
+        "geo_match": "country"
+      },
+      "geo_info": {
+        "job_country": "germany",
+        "job_city": null,
+        "remote": false,
+        "cv_country": "germany",
+        "cv_city": "berlin",
+        "geo_match": "country"
+      }
+    },
+    {
+      "title": "Network Development Engineer I, ML Fabrics, Product Engineering",
+      "url": "https://www.amazon.jobs/en/jobs/10393944",
+      "company": "Amazon",
+      "location": "US, CA, Santa Clara",
+      "description": "Do you like to use network and Unix systems engineering to deliver simple, sustainable, and repeatable solutions? Would you like to play a key role in driving the stability and sustainability of next-generation IP networks?<br/><br/>AWS Infrastructure Services owns the design, planning, delivery, and operation of all AWS global infrastructure. In other words, we\u2019re the people who keep the cloud running. We support all AWS data centers and all of the servers, storage, networking, power, and cooling equipment that ensure our customers have continual access to the innovation they rely on. We work on the most challenging problems, with thousands of variables impacting the supply chain \u2014 and we\u2019re looking for talented people who want to help.<br/><br/>You\u2019ll join a diverse team of software, hardware, and network engineers, supply chain specialists, security experts, operations managers, and other vital roles. You\u2019ll collaborate with people across AWS to help us deliver the highest standards for safety and security while providing seemingly infinite capacity at the lowest possible cost for our customers. And you\u2019ll experience an inclusive culture that welcomes bold ideas and empowers you to own them to completion.<br/><br/>The AWS Networking team is looking for a Network Development Engineer to join our Network Fabric Engineering (NFE) team. As a Network Development Engineer, you will be responsible for building, deploying and scaling the Amazon networks that support AWS, customers, and other business units, across multiple global datacenters.<br/><br/>AWS Networking is focused on building Data Centers and the network that allows Data Centers to function efficiently. We own the solutions that allow racks to be aggregated and Data Centers to be interconnected. AWS Networking's goal is to balance efficiency, performance and reliability to allow customers access to their applications and data.<br/><br/>Key job responsibilities<br/>Network Development Engineers will:<br/>- Be responsible for deploying network infrastructure across all of our network fabrics that support the Amazon Retail Service, Kindle, Payments and multiple AWS services.<br/>- Deploy, scale, and automate our network across multiple global datacenters. This includes existing footprints and greenfield locations.<br/>- Drive scaling of current network designs to meet the demand of our customers.<br/>- Create simple, repetitive deployment processes that increase both velocity and quality.<br/>- Work closely with our internal customers on designs/solutions; bringing those designs/solutions from concept to production.<br/>- Create and update our network standards and ensure that the network is deployed to these standards.<br/>- Create and implement changes on the network.<br/>- Work closely with our automation teams in defining the tools that allow us to scale at higher volume.<br/><br/>A day in the life<br/>- Work in a 24x7 team on call rotation, with ability to drive into workplace for criti",
+      "score": 51.2,
+      "confidence": 8.2,
+      "source": "ml",
+      "score_breakdown": {
+        "Dense Similarity": 39.8,
+        "Lexical": 19.7,
+        "Keyword Coverage": 45.5,
+        "Structured": 47.0,
+        "Experience": 75.0
+      },
+      "matched_keywords": [
+        "networking",
+        "re",
+        "systems",
+        "ip"
+      ],
+      "missing_keywords": [
+        "aws",
+        "24x7",
+        "customers",
+        "infrastructure",
+        "centers",
+        "networks",
+        "other",
+        "people",
+        "responsible",
+        "deploying"
+      ],
+      "raw_features": [
+        0.4402027726173401,
+        0.329537957906723,
+        0.4026201665401459,
+        0.4194345474243164,
+        0.09718536875747254,
+        0.3735558408215661,
+        0.12060301507537688,
+        0.025,
+        0.011235955056179775,
+        0.9887640449438202,
+        0.75,
+        0.5,
+        0.6,
+        0.75,
+        0.11764705882352941,
+        0.3,
+        0.8,
+        0.25
+      ],
+      "mode": "ml_hybrid",
+      "experience": {
+        "cv_years": 14.8,
+        "required_min": 0,
+        "required_max": 0,
+        "match_label": "unknown"
+      },
+      "_geo": {
+        "job_country": "germany",
+        "job_city": null,
+        "remote": false,
+        "cv_country": "germany",
+        "cv_city": "berlin",
+        "geo_match": "country"
+      },
+      "geo_info": {
+        "job_country": "germany",
+        "job_city": null,
+        "remote": false,
+        "cv_country": "germany",
+        "cv_city": "berlin",
+        "geo_match": "country"
+      }
+    }
+  ],
+  "ran_at": "2026-04-16T17:06:34.321760+00:00",
+  "total_scanned": 64,
+  "total_new": 64,
+  "message": "ok"
+}

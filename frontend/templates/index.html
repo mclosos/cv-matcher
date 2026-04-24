@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Matcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <span class="logo-mark">◈</span>
+      <span class="logo-text">CV<strong>Match</strong></span>
+    </div>
+    <div class="header-tag">automated job matching engine</div>
+    <a href="/schedule/" class="ml-link">◷ Scheduled</a>
+    <a href="/ml/playground" class="ml-link">⬡ ML</a>
+  </header>
+
+  <!-- ROW 1: Upload + URL -->
+  <div class="top-row">
+
+    <section class="card" id="card-upload">
+      <div class="card-head">01 · Resume</div>
+      <div class="drop-zone" id="drop-zone">
+        <input type="file" id="file-input" accept=".pdf" hidden />
+        <div class="drop-inner">
+          <div class="drop-icon" id="drop-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="12" y1="18" x2="12" y2="12"/>
+              <polyline points="9 15 12 12 15 15"/>
+            </svg>
+          </div>
+          <div class="drop-label" id="drop-label">Drop PDF here</div>
+          <div class="drop-sub">or click to browse</div>
+        </div>
+      </div>
+      <div class="upload-feedback" id="upload-feedback"></div>
+    </section>
+
+    <section class="card" id="card-url">
+      <div class="card-head">02 · Jobs URL</div>
+      <div class="url-field-wrap">
+
+        <div class="url-input-row" id="url-input-row">
+          <div class="url-badge" id="url-badge"></div>
+          <input
+            type="url"
+            id="jobs-url"
+            class="url-input"
+            placeholder="Paste a jobs search URL…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <div class="url-validation-msg" id="url-validation-msg"></div>
+
+        <div class="supported-label">Quick fill:</div>
+        <div class="supported-sites" id="supported-sites">
+          <!-- filled by JS from /api/supported-sites -->
+        </div>
+
+      </div>
+
+      <button class="btn-match" id="btn-match" disabled>
+        <span id="btn-label">Match!</span>
+        <span id="btn-spinner" class="hidden">
+          <svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-opacity="0.15"/>
+            <path d="M21 12a9 9 0 00-9-9"/>
+          </svg>
+        </span>
+      </button>
+      <div class="match-status" id="match-status"></div>
+    </section>
+
+  </div>
+
+  <!-- ROW 2: CV Preview + Results -->
+  <div class="bottom-row" id="bottom-row">
+
+    <section class="card card-tall hidden" id="card-cv">
+      <div class="card-head">03 · Parsed Resume</div>
+      <div id="cv-preview" class="cv-preview"></div>
+    </section>
+
+    <section class="card card-tall hidden" id="card-results">
+      <div class="card-head">04 · Top Matches <span class="results-count" id="results-count"></span></div>
+      <div id="results-meta" class="results-meta"></div>
+      <div id="results-list" class="results-list"></div>
+    </section>
+
+  </div>
+
+  <footer>
+    <span>local · no data stored · flask + pdfplumber · port 8080</span>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

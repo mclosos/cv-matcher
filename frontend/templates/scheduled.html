@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Scheduled Search · CV Matcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css"/>
+  <link rel="stylesheet" href="/static/css/scheduled.css"/>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <a href="/" style="text-decoration:none;display:flex;align-items:center;gap:.45rem">
+      <span class="logo-mark">◈</span>
+      <span class="logo-text">CV<strong>Match</strong></span>
+    </a>
+  </div>
+  <div class="header-tag">scheduled search</div>
+  <a href="/ml/playground" class="ml-link">⬡ ML</a>
+</header>
+
+<div class="sched-wrap">
+
+  <!-- ── EXISTING TASK VIEW ──────────────────────────────── -->
+  <div id="existing-task" class="hidden">
+    <div class="task-header">
+      <div>
+        <div class="task-title">Active Search Task</div>
+        <div class="task-subtitle" id="task-subtitle"></div>
+      </div>
+      <div class="task-actions">
+        <button class="btn-ghost" id="btn-edit-task">Edit</button>
+        <button class="btn-danger" id="btn-delete-task">Delete task</button>
+      </div>
+    </div>
+
+    <div class="task-meta-row">
+      <div class="meta-chip" id="meta-schedule"></div>
+      <div class="meta-chip" id="meta-tg"></div>
+      <div class="meta-chip" id="meta-next"></div>
+      <button class="btn-run-now" id="btn-run-now">▶ Run now</button>
+    </div>
+
+    <!-- Last results -->
+    <div class="section-label">Last results
+      <span class="last-run-time" id="last-run-time"></span>
+    </div>
+    <div id="last-results-list" class="results-grid">
+      <div class="empty-state" id="results-empty">Nothing found yet — waiting for first run</div>
+    </div>
+  </div>
+
+  <!-- ── WIZARD ──────────────────────────────────────────── -->
+  <div id="wizard" class="hidden">
+
+    <!-- Step indicators -->
+    <div class="steps-nav">
+      <div class="step-dot active" data-step="1">
+        <span class="step-num">1</span>
+        <span class="step-label">Configure</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step-dot" data-step="2">
+        <span class="step-num">2</span>
+        <span class="step-label">Preview</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step-dot" data-step="3">
+        <span class="step-num">3</span>
+        <span class="step-label">Telegram</span>
+      </div>
+    </div>
+
+    <!-- STEP 1 ─────────────────────────────────────────── -->
+    <div class="step-panel" id="step-1">
+      <div class="step-title">Configure Search</div>
+
+      <div class="form-cols">
+        <div class="form-col">
+
+          <!-- Resume -->
+          <div class="field-group">
+            <label class="field-label">Resume (PDF) *</label>
+            <div class="drop-zone" id="s1-drop">
+              <input type="file" id="s1-file" accept=".pdf" hidden/>
+              <div class="drop-inner">
+                <div class="drop-icon" id="s1-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="12" y1="18" x2="12" y2="12"/>
+                    <polyline points="9 15 12 12 15 15"/>
+                  </svg>
+                </div>
+                <span id="s1-drop-text">Drop PDF or click</span>
+              </div>
+            </div>
+            <div class="field-hint" id="s1-cv-status"></div>
+          </div>
+
+          <!-- Schedule -->
+          <div class="field-group">
+            <label class="field-label">Schedule (UTC)</label>
+            <div class="schedule-row">
+              <select class="sel-input" id="s1-weekdays">
+                <option value="mon-fri">Mon – Fri</option>
+                <option value="mon-sun">Every day</option>
+                <option value="mon,wed,fri">Mon, Wed, Fri</option>
+                <option value="mon">Monday only</option>
+              </select>
+              <span class="at-label">at</span>
+              <select class="sel-input sel-narrow" id="s1-hour">
+                <!-- filled by JS -->
+              </select>
+              <span class="at-label">:</span>
+              <select class="sel-input sel-narrow" id="s1-minute">
+                <option value="0">00</option>
+                <option value="15">15</option>
+                <option value="30">30</option>
+                <option value="45">45</option>
+              </select>
+              <span class="at-label">UTC</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="form-col">
+          <!-- URLs -->
+          <div class="field-group">
+            <label class="field-label">Jobs URLs *</label>
+            <div id="url-list"></div>
+            <button class="btn-add-url" id="btn-add-url">+ Add URL</button>
+            <div class="field-hint">Each URL will be scraped on every run</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <div class="step-error hidden" id="s1-error"></div>
+        <button class="btn-primary" id="s1-next" disabled>Next: Preview →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 ─────────────────────────────────────────── -->
+    <div class="step-panel hidden" id="step-2">
+      <div class="step-title">Preview & Train
+        <span class="step-subtitle">Fetching sample results to warm up the model…</span>
+      </div>
+
+      <div id="s2-loading" class="preview-loading">
+        <div class="spinner-ring"></div>
+        <div id="s2-loading-text">Validating URLs and fetching jobs…</div>
+      </div>
+
+      <div id="s2-results" class="hidden"></div>
+
+      <div class="step-footer">
+        <button class="btn-ghost" id="s2-back">← Back</button>
+        <button class="btn-primary" id="s2-next">Next: Telegram →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 ─────────────────────────────────────────── -->
+    <div class="step-panel hidden" id="step-3">
+      <div class="step-title">Telegram Notifications
+        <span class="step-subtitle">Optional — skip if you don't need notifications</span>
+      </div>
+
+      <div class="tg-instructions">
+        <div class="instruction-step">
+          <div class="instr-num">1</div>
+          <div>Open Telegram, search <strong>@BotFather</strong>, send <code>/newbot</code>, follow prompts → copy the <strong>API token</strong></div>
+        </div>
+        <div class="instruction-step">
+          <div class="instr-num">2</div>
+          <div>Start a chat with your new bot or add it to a group. Send any message to it.</div>
+        </div>
+        <div class="instruction-step">
+          <div class="instr-num">3</div>
+          <div>Open <a href="https://api.telegram.org/bot<YOUR_TOKEN>/getUpdates" target="_blank">api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</a> — find <code>chat.id</code> in the response</div>
+        </div>
+      </div>
+
+      <div class="form-cols">
+        <div class="field-group">
+          <label class="field-label">Bot Token</label>
+          <input type="text" id="s3-token" class="text-input" placeholder="123456789:ABCdef…" autocomplete="off"/>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Chat ID</label>
+          <input type="text" id="s3-chat" class="text-input" placeholder="-100123456789 or @channelname"/>
+          <div class="field-hint" id="s3-status"></div>
+        </div>
+      </div>
+
+      <button class="btn-ghost" id="s3-validate" style="margin-bottom:1rem">Validate connection</button>
+
+      <div class="step-footer">
+        <button class="btn-ghost" id="s3-back">← Back</button>
+        <button class="btn-ghost" id="s3-skip">Skip (no notifications)</button>
+        <button class="btn-primary" id="s3-finish">✓ Create task</button>
+      </div>
+    </div>
+
+  </div><!-- /wizard -->
+
+  <!-- ── NO TASK (initial state) ──────────────────────── -->
+  <div id="no-task">
+    <div class="no-task-hero">
+      <div class="hero-icon">🔍</div>
+      <h2>No scheduled search yet</h2>
+      <p>Set up automatic job scanning with Telegram notifications.</p>
+      <button class="btn-primary btn-wide" id="btn-create-task">Create search task</button>
+    </div>
+  </div>
+
+</div><!-- /sched-wrap -->
+
+<script src="/static/js/scheduled.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ML Playground · CV Matcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/ml/static/css/playground.css"/>
+</head>
+<body>
+
+<header>
+  <a href="/" class="back-link">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+    CV Match
+  </a>
+  <div class="header-center">
+    <span class="logo-mark">⬡</span>
+    <span class="logo-text">ML <strong>Playground</strong></span>
+  </div>
+  <div class="model-pill" id="model-pill">
+    <span class="pill-dot" id="pill-dot"></span>
+    <span id="pill-label">loading…</span>
+  </div>
+</header>
+
+<div class="page-wrap">
+
+  <!-- ═══════════════════════════════════════════════
+       LEFT COLUMN — Input + Feedback
+  ═══════════════════════════════════════════════ -->
+  <div class="left-col">
+
+    <!-- STEP 1: Input -->
+    <section class="card">
+      <div class="card-head">01 · Input</div>
+      <div class="card-body">
+
+        <div class="field-group">
+          <label class="field-label">Resume (PDF)</label>
+          <div class="drop-zone" id="drop-zone">
+            <input type="file" id="file-input" accept=".pdf" hidden/>
+            <div class="drop-inner">
+              <div class="drop-icon" id="drop-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="12" y1="18" x2="12" y2="12"/>
+                  <polyline points="9 15 12 12 15 15"/>
+                </svg>
+              </div>
+              <span class="drop-text" id="drop-text">Drop PDF or click to browse</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Job Posting URL</label>
+          <input
+            type="url"
+            id="job-url"
+            class="text-input"
+            placeholder="https://jobs.apple.com/en-us/details/…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <div class="field-hint">Any job detail page — Amazon, Apple, LinkedIn, or generic URL</div>
+        </div>
+
+        <button class="btn-primary" id="btn-analyze" disabled>
+          <span id="btn-label">Analyze Match</span>
+          <span id="btn-spinner" class="hidden">
+            <svg class="spin" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-opacity="0.15"/>
+              <path d="M21 12a9 9 0 00-9-9"/>
+            </svg>
+          </span>
+        </button>
+
+        <div class="error-box hidden" id="analyze-error"></div>
+
+      </div>
+    </section>
+
+    <!-- STEP 3: Feedback -->
+    <section class="card hidden" id="card-feedback">
+      <div class="card-head">
+        03 · Your Verdict
+        <span class="head-sub">trains the model</span>
+      </div>
+      <div class="card-body">
+
+        <p class="feedback-intro">
+          How well does this job actually match your profile?<br>
+          Your rating updates the ML model in real time.
+        </p>
+
+        <div class="verdict-toggle" id="verdict-toggle">
+          <button class="verdict-btn" id="verdict-match" data-label="1">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Match
+          </button>
+          <button class="verdict-btn verdict-no" id="verdict-nomatch" data-label="0">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            No Match
+          </button>
+        </div>
+
+        <div class="relevance-section hidden" id="relevance-section">
+          <label class="field-label">
+            Relevance score
+            <strong id="score-val">3</strong> / 5
+          </label>
+          <div class="slider-row">
+            <span class="slider-end">1</span>
+            <input type="range" id="score-slider" min="1" max="5" value="3" step="1" class="slider"/>
+            <span class="slider-end">5</span>
+          </div>
+          <div class="slider-labels">
+            <span>Not relevant</span>
+            <span>Perfect fit</span>
+          </div>
+
+          <button class="btn-primary btn-orange" id="btn-submit">
+            Submit &amp; Train
+          </button>
+        </div>
+
+        <div class="submit-result hidden" id="submit-result"></div>
+
+      </div>
+    </section>
+
+    <!-- Model stats -->
+    <section class="card">
+      <div class="card-head">Model Status</div>
+      <div class="card-body" id="stats-body">
+        <div class="stats-placeholder">Loading…</div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       RIGHT COLUMN — Analysis results
+  ═══════════════════════════════════════════════ -->
+  <div class="right-col">
+
+    <section class="card card-tall hidden" id="card-results">
+      <div class="card-head">02 · Analysis</div>
+      <div class="card-body" id="results-body">
+        <!-- filled by JS -->
+      </div>
+    </section>
+
+    <!-- Placeholder when no results yet -->
+    <div class="results-placeholder" id="results-placeholder">
+      <div class="placeholder-icon">⬡</div>
+      <div class="placeholder-text">Upload a resume and paste a job URL to see the analysis</div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="/ml/static/js/playground.js"></script>
+</body>
+</html>

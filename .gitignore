@@ -1,0 +1,16 @@
+.DS_Store
+.idea/
+
+.claude/
+.claude-code/
+.copilot/
+.cursor/
+.llm/
+
+*.avi
+*.webm
+test_data/*
+
+__pycache__/
+*.py[cod]
+*$py.class

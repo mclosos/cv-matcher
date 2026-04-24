@@ -1,0 +1,226 @@
+{
+  "urls": [
+    "https://www.amazon.jobs/en/search?offset=0&result_limit=10&sort=relevant&job_type%5B%5D=Full-Time&country%5B%5D=DEU&distanceType=Mi&radius=24km&industry_experience=seven_plus_years&latitude=&longitude=&loc_group_id=&loc_query=&base_query=&city=&country=&region=&county=&query_options=&",
+    "https://jobs.apple.com/de-de/search?location=germany-DEU"
+  ],
+  "hour": 10,
+  "minute": 0,
+  "active": true,
+  "created_at": "2026-04-04T07:30:55.098897",
+  "cv_data": {
+    "name": "Vladimir Gvarianashvili, Senior Software Engineer (Test)",
+    "contact": "Germany, Berlin | +49 (176) 36-25-82-32 | vladimir.gvarianashvili@gmail.com",
+    "summary": "Senior SDET with 10+ years in test automation and CI/CD for complex, multi-component products. Strong in Embedded, UI and API test automation, designing scalable test frameworks, and integrating reliable quality gates into pipelines. Recently focused on Docker- based regression at scale. Strong experience in Python, Kotlin, and Ruby; comfortable ramping up new languages and ecosystems, including JavaScript/TypeScript, when required by the product stack.",
+    "tech_skills": {
+      "Languages": [
+        "Python",
+        "Kotlin",
+        "Ruby",
+        "Bash"
+      ],
+      "Frameworks": [
+        "pytest",
+        "Selenium",
+        "Cypress",
+        "RSpec",
+        "UIAutomator"
+      ],
+      "CI/CD & DevOps": [
+        "GitLab CI",
+        "Jenkins",
+        "GitHub Actions",
+        "Docker",
+        "Docker Compose",
+        "Kubernetes (basic)"
+      ],
+      "Data & Tools": [
+        "Databricks",
+        "Pandas",
+        "OpenCV",
+        "Allure",
+        "REST APIs",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis"
+      ],
+      "Testing Domains": [
+        "API",
+        "Web UI",
+        "Mobile (Android)",
+        "Voice/AI systems",
+        "Benchmarking"
+      ],
+      "Other": [
+        "Linux",
+        "Networking (TCP/IP",
+        "HTTP",
+        "VPN",
+        "TLS)",
+        "Git"
+      ]
+    },
+    "experience": [
+      {
+        "title": "SR. SOFTWARE DEVELOPMENT ENGINEER IN TEST, MERCEDES-BENZ (MBITION GMBH)",
+        "period": "09.2022-PRESENT",
+        "description": [
+          "Designed and maintained a Python-based automation platform supporting continuous regression and integration for large-scale",
+          "user-facing systems.",
+          "Built parallel test execution pipelines using GitLab CI + Docker Compose, running thousands of automated tests per night across",
+          "multiple configurations.",
+          "Implemented API and component-level validation and integrated performance metrics into data dashboards to support rapid",
+          "release decisions.",
+          "Collaborated closely with frontend, backend and platform teams to ensure consistent coverage, fast feedback loops, and high",
+          "reliability across releases.",
+          "Introduced tooling and internal utilities improving test stability, maintainability, and execution throughput."
+        ]
+      },
+      {
+        "title": "SR. TEST AUTOMATION ENGINEER, ZENTIST",
+        "period": "12.2021-07.2022",
+        "description": [
+          "(US SaaS platform for dental insurance)",
+          "Built a web automation framework (Python + Selenium + Docker) supporting core regression for a multi-tenant SaaS product.",
+          "Developed UI and API test suites integrated into GitHub Actions pipelines for fast release validation.",
+          "Worked with manual QA and product teams to synchronize coverage and improve issue detection in short release cycles.",
+          "Onboarded and mentored an automation engineer, establishing consistent test design patterns and CI standards."
+        ]
+      },
+      {
+        "title": "LEAD QA, USCREEN LLC",
+        "period": "02.2020-12.2021",
+        "description": [
+          "(US B2B video-streaming SaaS platform)",
+          "Founded the QA function for a fast-moving SaaS platform; hired and led a team of six engineers.",
+          "Defined release workflows and quality metrics for frequent production deployments.",
+          "Bootstrapped UI automation using Cypress and RSpec/Capybara, enabling reliable testing during rapid feature delivery.",
+          "Worked closely with product and engineering leads to support high-velocity release cycles."
+        ]
+      },
+      {
+        "title": "SR. SDET/LEAD QA, IVI",
+        "period": "05.2016-11.2020",
+        "description": [
+          "(leading CIS video streaming service (700M+ installs))",
+          "Led a team of up to eight QA engineers, managing hiring, onboarding, and technical mentorship.",
+          "Re-architected the Selenium-based UI test framework to support a major React migration and improve long-term maintainability.",
+          "Developed OpenCV-based visual regression tests for quick UI change validation.",
+          "Migrated Android automation to native Kotlin (JUnit + UIAutomator) to increase stability and coverage.",
+          "Built utilities and helper services for both manual and automated test pipelines."
+        ]
+      },
+      {
+        "title": "QA ENGINEER, SECURITYCODE",
+        "period": "06.2015-05.2016",
+        "description": [
+          "(cybersecurity vendor: firewalls, IDS)",
+          "Tested network security appliances across hardware and virtual environments.",
+          "Collaborated with automation teams during release cycles.",
+          "Gained foundational experience in Python, Linux, networking."
+        ]
+      },
+      {
+        "title": "INFORMATION SECURITY SPECIALIST/IT ENGINEER",
+        "period": "07.2011-12.2014",
+        "description": []
+      }
+    ],
+    "education": [
+      "Specialist Degree in Information Technologies (Cybersecurity), RSSU, 2007\u20132012 (5-year program)"
+    ],
+    "languages": [
+      "English - Fluent | German - B1 | Russian - Native"
+    ],
+    "buzzwords": [
+      "actions",
+      "ai",
+      "allure",
+      "android",
+      "api",
+      "apis",
+      "b2b",
+      "bash",
+      "basic",
+      "benchmarking",
+      "bootstrapped",
+      "built",
+      "capybara",
+      "cd",
+      "ci",
+      "ci_cd",
+      "cis",
+      "collaborated",
+      "compose",
+      "cypress",
+      "databricks",
+      "defined",
+      "designed",
+      "developed",
+      "docker",
+      "docker_compose",
+      "embedded",
+      "founded",
+      "gained",
+      "git",
+      "github",
+      "github_actions",
+      "gitlab",
+      "gitlab_ci",
+      "ids",
+      "implemented",
+      "introduced",
+      "ip",
+      "javascript",
+      "jenkins",
+      "junit",
+      "kotlin",
+      "kubernetes",
+      "led",
+      "linux",
+      "migrated",
+      "mobile",
+      "mongodb",
+      "networking",
+      "onboarded",
+      "opencv",
+      "pandas",
+      "postgresql",
+      "pytest",
+      "python",
+      "qa",
+      "re",
+      "react",
+      "recently",
+      "redis",
+      "rest",
+      "rspec",
+      "ruby",
+      "saas",
+      "sdet",
+      "selenium",
+      "senior",
+      "systems",
+      "tcp",
+      "test_automation",
+      "test_framework",
+      "tested",
+      "tls",
+      "typescript",
+      "ui",
+      "uiautomator",
+      "voice",
+      "vpn",
+      "web",
+      "worked"
+    ],
+    "title": "Vladimir Gvarianashvili, Senior Software Engineer (Test)",
+    "location": {
+      "country": "germany",
+      "city": "berlin",
+      "remote": false
+    }
+  },
+  "telegram_token": "8640489859:AAHHHTtRou68XlVWkIcEXUuZSXH3wyufvnM",
+  "telegram_chat_id": "174245901",
+  "last_ran_at": "2026-04-16T17:06:34.321760+00:00"
+}
